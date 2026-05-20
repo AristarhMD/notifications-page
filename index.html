@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Notifications page</title>
+    <script src="script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+
+        --color-white: #fff;
+        --color-black: #000;
+        --color-navy-950: #1c202b;
+        --color-navy-100: #dde7ee;
+        --color-navy-50: #f7fafd;
+        --color-navy-600: #5e6778;
+        --color-navy-500: #939cad;
+        --color-navy-950: #0a327b;
+        --color-navy-100: #e5effa;
+        --color-red-500: #f65552;
+      }
+
+      @utility preset-1 {
+        @apply font-bold text-2xl leading-[125%];
+      }
+
+      @utility preset-2 {
+        @apply font-bold text-xl leading-[125%];
+      }
+
+      @utility preset-3-bold {
+        @apply font-bold text-base leading-[125%];
+      }
+
+      @utility preset-3-medium {
+        @apply font-medium text-base leading-[125%];
+      }
+
+      @utility preset-4-bold {
+        @apply font-bold text-sm leading-[125%];
+      }
+
+      @utility preset-4-medium {
+        @apply font-medium text-sm leading-[125%];
+      }
+
+      @utility pointer-hover-blue {
+        @apply cursor-pointer hover:text-blue-950;
+      }
+
+      @utility unread-container {
+        @apply px-4 flex flex-col gap-2 md:px-0;
+      }
+
+      @utility marked-as-read {
+        @apply px-8 flex flex-col gap-2 md:px-6;
+      }
+
+      @utility readed-container {
+        @apply px-8 flex flex-col gap-10 md:px-6;
+      }
+
+      @utility img-dimension {
+        @apply w-9.75 h-9.75;
+        @apply md:w-11.25 md:h-11.25;
+      }
+
+      @utility name {
+        @apply preset-4-bold text-navy-950 cursor-pointer hover:text-blue-950 md:preset-3-bold;
+      }
+
+      @utility description {
+        @apply preset-4-medium text-gray-600 md:preset-3-medium;
+      }
+
+      @utility event {
+        @apply preset-4-bold text-gray-600 pointer-hover-blue md:preset-3-bold;
+      }
+
+      @utility time {
+        @apply preset-4-medium text-gray-500 md:preset-3-medium;
+      }
+
+      @utility unread {
+        @apply w-full px-4 flex justify-between items-center md:w-[87.23%] xl:w-full;
+      }
+
+      @utility unreadCard {
+        @apply flex gap-4 bg-navy-50 rounded-lg py-3 px-4 md:py-4 md:px-6;
+      }
+
+      @utility readedCard {
+        @apply flex gap-4;
+      }
+
+      @utility unread-dot {
+        @apply ml-2 inline-block w-2 h-2 rounded-full bg-red-500;
+      }
+    </style>
+  </head>
+  <body class="bg-navy-50 min-h-screen xl:grid xl:place-items-center">
+    <main
+      class="w-full bg-white py-6 flex flex-col gap-6 md:gap-8 items-center xl:py-6 xl:px-8 xl:w-182.5 xl:rounded-[15px]"
+    >
+      <div class="unread">
+        <p
+          class="preset-2 md:preset-1 text-navy-950 mr-2 md:preset-1 md:mr-4 flex items-center gap-2"
+        >
+          Notification
+          <span
+            class="unread-count py-[2px] px-3 rounded-md bg-blue-950 preset-3-bold text-white"
+            >3</span
+          >
+        </p>
+        <button
+          class="mark-as-read preset-4-medium md:preset-3-medium text-gray-600 pointer-hover-blue"
+        >
+          Mark all as read
+        </button>
+      </div>
+
+      <section class="flex flex-col gap-8 md:w-[87.23%] xl:w-full gap-[26px]">
+        <div class="unread-container">
+          <article class="unreadCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-mark-webber.webp"
+              alt="Photo of the Mark Webber"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="description">
+                <span class="name">Mark Webber</span>
+                reacted to your recent post
+                <span class="event">My first tournament today!</span
+                ><span class="unread-dot"></span>
+              </p>
+              <p class="time">1m ago</p>
+            </div>
+          </article>
+
+          <article class="unreadCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-angela-gray.webp"
+              alt="Photo of the Angela Gray"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="description">
+                <span class="name">Angela Gray</span>
+                followed you<span class="unread-dot"></span>
+              </p>
+              <p class="time">5m ago</p>
+            </div>
+          </article>
+
+          <article class="unreadCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-jacob-thompson.webp"
+              alt="Photo of the Mark Webber"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="description">
+                <span class="name">Jacob Thompson</span>
+                has joined your group
+                <a href="#" class="event">Chess Club</a
+                ><span class="unread-dot"></span>
+              </p>
+              <p class="time">1 day ago</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="readed-container">
+          <article class="readedCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-rizky-hasanuddin.webp"
+              alt="Photo of the Rizky Hasanuddin"
+            />
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-col gap-2">
+                <p class="description">
+                  <span class="name">Rizky Hasanuddin</span>
+                  sent you a private message
+                </p>
+                <p class="time">5 day ago</p>
+              </div>
+              <div
+                class="p-4 preset-4-medium md:preset-3-medium border text-gray-600 border-navy-100 rounded-[5px] hover:bg-navy-100 cursor-pointer"
+              >
+                <p>
+                  Hello, thanks for setting up the Chess Club. I’ve been a
+                  member for a few weeks now and I’m already having lots of fun
+                  and improving my game.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="readedCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-kimberly-smith.webp"
+              alt="Photo of the Kimberly Smith"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="description">
+                <span class="name">Kimberly Smith</span>
+                commented on your picture
+              </p>
+              <p class="time">1 week ago</p>
+            </div>
+            <img
+              class="ml-auto img-dimension cursor-pointer"
+              src="images/image-chess.webp"
+              alt="image of the chess board"
+            />
+          </article>
+
+          <article class="readedCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-nathan-peterson.webp"
+              alt="Photo of the Nathan Peterson"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="description">
+                <span class="name">Nathan Peterson</span>
+                reacted to your recent post
+                <span class="event"
+                  >5 end-game strategies to increase your win rate</span
+                >
+              </p>
+              <p class="time">2 weeks ago</p>
+            </div>
+          </article>
+
+          <article class="readedCard">
+            <img
+              class="img-dimension"
+              src="images/avatar-anna-kim.webp"
+              alt="Photo of the Anna Kim"
+            />
+            <div class="flex flex-col gap-2">
+              <p class="description">
+                <span class="name">Anna Kim</span>
+                has left the group
+                <a href="#" class="event">Chess Club</a>
+              </p>
+              <p class="time">2 weeks ago</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
